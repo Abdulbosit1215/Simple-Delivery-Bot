@@ -1,13 +1,14 @@
 import logging
+import os
 import buttons as kn
-from distutils.cmd import Command
-from imaplib import Commands
 from aiogram import Bot, Dispatcher, executor, types
 from aiogram.types import ContentType, Message, InputFile
 from pathlib import Path
 
 
-API_TOKEN = '5471420151:AAFX1GptiCXVVf9tY8MVol81_hi8ZaDohTw'
+API_TOKEN = os.environ.get("DELIVERY_BOT_TOKEN", "").strip()
+if not API_TOKEN:
+    raise SystemExit("Set DELIVERY_BOT_TOKEN before starting the bot.")
 
 logging.basicConfig(level=logging.INFO)
 
