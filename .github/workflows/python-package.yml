@@ -12,7 +12,8 @@ on:
 jobs:
   build:
 
-    runs-on: ubuntu-latest
+    # Python 3.9 is still available on this image.
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
